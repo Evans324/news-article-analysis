@@ -85,9 +85,12 @@ def count_paragraphs(text):
 
 
 def count_sentences(text):
-    """Count sentences, which end with '.', '!' or '?' followed by a space."""
+    """Count sentences, which end with '.', '!' or '?' followed by a space.
+
+    Any text, even an empty string, counts as at least one sentence.
+    """
     sentences = re.split(r"(?<=[.!?])\s+", text.strip())
-    return len([s for s in sentences if s.strip()])
+    return len(sentences)
 
 
 def load_article(path="article.txt"):
